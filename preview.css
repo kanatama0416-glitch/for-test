@@ -1,0 +1,156 @@
+.preview-brand {
+  position: fixed;
+  z-index: 910;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem clamp(1rem, 4vw, 3rem);
+  background: #fff;
+  border-bottom: 1px solid #ded9d0;
+  font-size: .875rem;
+}
+
+.preview-brand img {
+  display: block;
+  width: 5rem;
+  max-height: 2rem;
+}
+
+.booking-bar { display: none; }
+.booking-open, .booking-open body { overflow: hidden; }
+#page_experience .month-view.booking-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: white;
+  overflow: hidden;
+}
+.booking-page .booking-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px clamp(10px, 4vw, 48px);
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.5;
+}
+.booking-bar button {
+  color: #222;
+  background: white;
+  font-size: 14px;
+  padding: 10px 8px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+#page_experience .month-view.booking-page iframe {
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+#experience_calendar {
+  display: block;
+
+}
+#page_experience .preview-calendar {
+  display: block;
+  width: min(100%, 465px);
+  margin: 3rem auto;
+  text-align: center;
+
+}
+.calendar-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+#page_experience .calendar-heading-row h3 {
+  font-family: "Yu Gothic Medium", "游ゴシック Medium", YuGothic, 游ゴシック体, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+.calendar-heading-row .link_and_arrow_wrapper {
+  width: min(100%, 370px);
+  margin: 0;
+}
+@media (max-width: 1024px) {
+  .calendar-heading-row { flex-direction: column; }
+  #page_experience .calendar-heading-row h3 { font-size: 20px; }
+}
+#page_experience .preview-calendar iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+#page_experience .preview-calendar, #experience_calendar, .experience_class_detail_course[id] {
+  scroll-margin-top: 150px;
+}
+
+.group-size-note {
+  margin: 0 auto 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.month-view {
+  overflow: hidden;
+  display: flow-root;
+  height: 386px;
+}
+#page_experience .month-view iframe {
+  margin-top: -84px;
+}
+.month-view:focus-within {
+  height: 496px;
+  overflow: visible;
+  transition: overflow 0s .45s allow-discrete;
+}
+#page_experience .preview-calendar:has(.month-view:focus-within):not(:has(.booking-page)) .calendar-heading-row {
+  margin-bottom: 104px;
+  transition: margin-bottom .15s ease .45s;
+}
+@media (min-width: 1025px) {
+  #page_experience #experience_calendar {
+    width: min(92vw, 1040px);
+    max-width: none;
+    margin-inline: auto;
+  }
+  #page_experience .preview-calendar {
+    width: 100%;
+  }
+
+  .month-view {
+    height: 560px;
+  }
+  #page_experience .month-view iframe {
+    height: 740px;
+  }
+  .month-view:focus-within {
+    height: 656px;
+  }
+}
+@media (max-width: 1024px) {
+  #calendar-464521 .month-view:not(:focus-within):not(.booking-page) {
+    height: 472px;
+  }
+  #page_experience #calendar-464521 .month-view:not(.booking-page) iframe {
+    height: 674px;
+  }
+  #calendar-464521 .month-view:focus-within:not(.booking-page) {
+    height: 590px;
+  }
+  #page_experience .preview-calendar, #experience_calendar, .experience_class_detail_course[id] {
+    scroll-margin-top: 110px;
+  }
+}
