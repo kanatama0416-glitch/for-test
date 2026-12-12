@@ -81,12 +81,13 @@
   line-height: 1;
   margin: 0;
 }
-.calendar-heading-row .link_and_arrow_wrapper {
+#page_experience .preview-calendar .calendar-heading-row .link_and_arrow_wrapper {
   width: min(100%, 370px);
   margin: 0;
 }
 @media (max-width: 1024px) {
-  .calendar-heading-row { flex-direction: column; }
+  .calendar-heading-row { flex-direction: column; gap: 14px; margin-bottom: 12px; }
+  #page_experience .group-size-note { margin-bottom: 8px; font-size: 13px; }
   #page_experience .calendar-heading-row h3 { font-size: 20px; }
 }
 #page_experience .preview-calendar iframe {
@@ -104,21 +105,27 @@
   line-height: 1.7;
 }
 .month-view {
+  /* SelectType scrolls to #cal_area_id within the available frame height. */
+  --frame-height: 590px;
+  --offset: 0px;
   overflow: hidden;
   display: flow-root;
-  height: 386px;
+  height: calc(var(--frame-height) - var(--offset) - 90px);
 }
 #page_experience .month-view iframe {
-  margin-top: -84px;
+  margin-top: calc(-1 * var(--offset));
+  height: var(--frame-height);
 }
 .month-view:focus-within {
-  height: 496px;
-  overflow: visible;
-  transition: overflow 0s .45s allow-discrete;
+  height: var(--frame-height);
+  overflow: hidden;
 }
-#page_experience .preview-calendar:has(.month-view:focus-within):not(:has(.booking-page)) .calendar-heading-row {
-  margin-bottom: 104px;
-  transition: margin-bottom .15s ease .45s;
+.preview-calendar:has(.month-view:focus-within):not(:has(.booking-page)) .month-view {
+  transition: height .15s ease .45s;
+}
+#page_experience .month-view:focus-within:not(.booking-page) iframe {
+  margin-top: 0;
+  transition: margin-top .15s ease .45s;
 }
 @media (min-width: 1025px) {
   #page_experience #experience_calendar {
@@ -131,25 +138,11 @@
   }
 
   .month-view {
-    height: 560px;
-  }
-  #page_experience .month-view iframe {
-    height: 740px;
-  }
-  .month-view:focus-within {
-    height: 656px;
+    --offset: 84px;
+    --frame-height: 750px;
   }
 }
 @media (max-width: 1024px) {
-  #calendar-464521 .month-view:not(:focus-within):not(.booking-page) {
-    height: 472px;
-  }
-  #page_experience #calendar-464521 .month-view:not(.booking-page) iframe {
-    height: 674px;
-  }
-  #calendar-464521 .month-view:focus-within:not(.booking-page) {
-    height: 590px;
-  }
   #page_experience .preview-calendar, #experience_calendar, .experience_class_detail_course[id] {
     scroll-margin-top: 110px;
   }
