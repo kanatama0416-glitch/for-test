@@ -2,6 +2,21 @@
 (() => {
   const originalTitle = document.title;
   let active = null;
+  const calendars = document.querySelectorAll('.preview-calendar iframe');
+
+  // Let the page scroll until the visitor interacts with a booking frame.
+  function syncFrameScrolling() {
+    calendars.forEach(frame => {
+      const enabled = frame === document.activeElement || frame === active?.frame;
+      const mode = enabled ? 'auto' : 'no';
+      if (frame.scrolling !== mode) frame.scrolling = mode;
+    });
+  }
+  syncFrameScrolling();
+  window.addEventListener('blur', () => setTimeout(syncFrameScrolling, 0));
+  window.addEventListener('focus', () => setTimeout(syncFrameScrolling, 0));
+  document.addEventListener('focusin', syncFrameScrolling);
+  document.addEventListener('pointerdown', () => setTimeout(syncFrameScrolling, 0));
 
   function leave() {
     if (!active) return;
@@ -14,6 +29,7 @@
     history.replaceState(null, '', '#' + section.id);
     section.scrollIntoView();
     section.querySelector('h3').focus({ preventScroll: true });
+    syncFrameScrolling();
     frame.src = frame.getAttribute('src');
   }
 
@@ -37,6 +53,7 @@
     // The calendar updates in place until SelectType loads the next document.
     let ready = false;
     frame.addEventListener('load', () => {
+      syncFrameScrolling();
       if (!ready) {
         ready = true;
         return;
